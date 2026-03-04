@@ -1,0 +1,20 @@
+import { Request, Response } from "express";
+import { catchAsync } from "../../shared/catchAsync";
+import status from "http-status";
+import { sendResponse } from "../../shared/sendResponse";
+import { UserService } from "./user.service";
+
+const createDoctor = catchAsync(async (req: Request, res: Response) => {
+    const result = await UserService.createDoctor(req.body);
+
+    sendResponse(res, {
+        httpStatusCode: status.CREATED,
+        success: true,
+        message: "Doctor created successfully",
+        data: result,
+    })
+})
+
+export const UserController = {
+    createDoctor,
+}
