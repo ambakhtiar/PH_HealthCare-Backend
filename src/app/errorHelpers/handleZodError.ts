@@ -1,6 +1,6 @@
 import status from "http-status";
 import z from "zod";
-import { TErrorResponse, TErrorSources } from "../interface/error.interface";
+import { TErrorResponse, TErrorSources } from "../interfaces/error.interface";
 
 export const handleZodError = (err: z.ZodError): TErrorResponse => {
     const statusCode = status.BAD_REQUEST;
@@ -21,22 +21,3 @@ export const handleZodError = (err: z.ZodError): TErrorResponse => {
         statusCode,
     }
 }
-
-//Zod Error Patttern
-/*
- error.issues; 
-/* [
-  {
-    expected: 'string',
-    code: 'invalid_type',
-    path: [ 'username' , 'password' ], => username password
-    message: 'Invalid input: expected string'
-  },
-  {
-    expected: 'number',
-    code: 'invalid_type',
-    path: [ 'xp' ],
-    message: 'Invalid input: expected number'
-  }
-] 
-*/

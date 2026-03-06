@@ -1,16 +1,14 @@
 import app from "./app";
 import { envVars } from "./app/config/env";
 
-
-// Start the server
-const bootStrap = () => {
+const bootstrap = () => {
     try {
         app.listen(envVars.PORT, () => {
-            console.log(`Server running on http://localhost:${envVars.PORT}`);
-        })
-    } catch (err) {
-        console.log("Failed start server: ", err);
+            console.log(`Server is running on http://localhost:${envVars.PORT}`);
+        });
+    } catch (error) {
+        console.error('Failed to start server:', error);
     }
 }
 
-bootStrap();
+bootstrap();

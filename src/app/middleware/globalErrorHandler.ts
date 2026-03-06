@@ -1,22 +1,43 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { NextFunction, Request, Response } from "express";
-import { envVars } from "../config/env";
 import status from "http-status";
-import { TErrorResponse, TErrorSources } from "../interface/error.interface";
 import z from "zod";
-import { handleZodError } from "../errorHelpers/handleZodError";
+import { envVars } from "../config/env";
 import AppError from "../errorHelpers/AppError";
+import { handleZodError } from "../errorHelpers/handleZodError";
+import { TErrorResponse, TErrorSources } from "../interfaces/error.interface";
 
-export const globalErrorhandler = (err: Error | any, req: Request, res: Response, next: NextFunction) => {
-    if (envVars.NODE_ENV === "development") {
-        console.error("Global Error Handler: ", err);
+
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const globalErrorHandler = (err: any, req: Request, res: Response, next: NextFunction) => {
+    if (envVars.NODE_ENV === 'development') {
+        console.log("Error from Global Error Handler", err);
     }
 
     let errorSources: TErrorSources[] = []
     let statusCode: number = status.INTERNAL_SERVER_ERROR;
     let message: string = 'Internal Server Error';
     let stack: string | undefined = undefined;
+
+    //Zod Error Patttern
+    /*
+     error.issues; 
+    /* [
+      {
+        expected: 'string',
+        code: 'invalid_type',
+        path: [ 'username' , 'password' ], => username password
+        message: 'Invalid input: expected string'
+      },
+      {
+        expected: 'number',
+        code: 'invalid_type',
+        path: [ 'xp' ],
+        message: 'Invalid input: expected number'
+      }
+    ] 
+    */
 
     if (err instanceof z.ZodError) {
         const simplifiedError = handleZodError(err);
@@ -48,33 +69,14 @@ export const globalErrorhandler = (err: Error | any, req: Request, res: Response
         ]
     }
 
+
     const errorResponse: TErrorResponse = {
         success: false,
-        message,
+        message: message,
         errorSources,
-        error: envVars.NODE_ENV === "development" ? err : undefined,
-        stack: envVars.NODE_ENV === "development" ? stack : undefined,
-        statusCode,
-    };
+        error: envVars.NODE_ENV === 'development' ? err : undefined,
+        stack: envVars.NODE_ENV === 'development' ? stack : undefined,
+    }
 
     res.status(statusCode).json(errorResponse);
 }
-
-//Zod Error Patttern
-/*
- error.issues; 
-/* [
-  {
-    expected: 'string',
-    code: 'invalid_type',
-    path: [ 'username' , 'password' ], => username password
-    message: 'Invalid input: expected string'
-  },
-  {
-    expected: 'number',
-    code: 'invalid_type',
-    path: [ 'xp' ],
-    message: 'Invalid input: expected number'
-  }
-] 
-*/

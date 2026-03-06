@@ -1,6 +1,6 @@
 import dotenv from 'dotenv';
-import AppError from '../errorHelpers/AppError';
 import status from 'http-status';
+import AppError from '../errorHelpers/AppError';
 
 dotenv.config();
 
@@ -20,6 +20,7 @@ interface EnvConfig {
 
 
 const loadEnvVariables = (): EnvConfig => {
+
     const requireEnvVariable = [
         'NODE_ENV',
         'PORT',
@@ -31,7 +32,7 @@ const loadEnvVariables = (): EnvConfig => {
         'ACCESS_TOKEN_EXPIRES_IN',
         'REFRESH_TOKEN_EXPIRES_IN',
         'BETTER_AUTH_SESSION_TOKEN_EXPIRES_IN',
-        'BETTER_AUTH_SESSION_TOKEN_UPDATE_AGE',
+        'BETTER_AUTH_SESSION_TOKEN_UPDATE_AGE'
     ]
 
     requireEnvVariable.forEach((variable) => {

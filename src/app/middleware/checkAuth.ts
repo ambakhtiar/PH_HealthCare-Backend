@@ -10,11 +10,11 @@ import { jwtUtils } from "../utils/jwt";
 
 export const checkAuth = (...authRoles: Role[]) => async (req: Request, res: Response, next: NextFunction) => {
     try {
-        //Session Token Verification 
+        //Session Token Verification
         const sessionToken = CookieUtils.getCookie(req, "better-auth.session_token");
 
         if (!sessionToken) {
-            throw new AppError(status.UNAUTHORIZED, 'Unauthorized access! No session token provided.');
+            throw new Error('Unauthorized access! No session token provided.');
         }
 
         if (sessionToken) {
@@ -32,6 +32,7 @@ export const checkAuth = (...authRoles: Role[]) => async (req: Request, res: Res
 
             if (sessionExists && sessionExists.user) {
                 const user = sessionExists.user;
+                // console.log(user);
 
                 const now = new Date();
                 const expiresAt = new Date(sessionExists.expiresAt)
@@ -59,6 +60,12 @@ export const checkAuth = (...authRoles: Role[]) => async (req: Request, res: Res
 
                 if (authRoles.length > 0 && !authRoles.includes(user.role)) {
                     throw new AppError(status.FORBIDDEN, 'Forbidden access! You do not have permission to access this resource.');
+                }
+
+                req.user = {
+                    userId: user.id,
+                    role: user.role,
+                    email: user.email,
                 }
             }
 
