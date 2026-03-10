@@ -12,8 +12,17 @@ const clearCookie = (res: Response, key: string, options: CookieOptions) => {
     res.clearCookie(key, options);
 }
 
+const clearAllCookies = (res: Response, keys: string[], options: CookieOptions) => {
+    keys.forEach(key => {
+        res.clearCookie(key, options);
+    })
+}
+
 export const CookieUtils = {
     setCookie,
     getCookie,
     clearCookie,
-}
+    clearAllCookies
+};
+
+//

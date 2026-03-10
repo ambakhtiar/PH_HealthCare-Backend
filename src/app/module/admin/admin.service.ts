@@ -111,4 +111,4 @@ export const AdminService = {
     getAdminById,
     updateAdmin,
     deleteAdmin,
-}
+} 
